@@ -6,6 +6,19 @@ A aplicação, as regras clínicas (`src/clinicalRules.json`) e os dados de cobe
 
 ---
 
+## [2.0.4] — 2026-11-11
+
+Distribuída com **regras clínicas v1.10.0** e **dados de cobertura v1.0.2**. Reúne as alterações da 2.0.3 e a regra de meningioma integrada no repositório a 2026-11-05 (PR #3), que ficou de fora da etiqueta v2.0.3.
+
+### Adicionado
+- Regra clínica **Meningioma — graduação OMS CNS5 e estratificação de risco** (`snc-meningioma`): recomenda o **painel de ADN alargado (1021 genes)**. Fundamento: o painel de 188 genes não avalia 1p, 14q nem 18q, tem apenas pontos dispersos em 22q e 6q e cobre só o exão 9 de *NF2*, pelo que os meningiomas sequenciados nele ficavam com perfil cromossómico inconclusivo e com recomendação de repetição no 1021. O 1021 cobre TERTp, *CDKN2A/B* (CNV), *NF2* completo, *AKT1*, *SMO*, *TRAF7*, *KLF4* e o perfil de número de cópias genómico.
+- A regra é avaliada antes da regra de gliomas, para que "Meningioma do SNC" ou "Tumor cerebral meningioma" não sejam encaminhados para o perfil de glioma.
+
+### Nota sobre versões
+- A regra de meningioma entrou no repositório com a indicação "regras v1.9.0, por publicar", e a 2.0.3 foi publicada também com regras v1.9.0, mas sem essa regra. Para que cada número corresponda a um único conteúdo, as regras passam a v1.10.0: as regras da 2.0.3 mais a de meningioma.
+
+---
+
 ## [2.0.3] — 2026-11-11
 
 Distribuída com **regras clínicas v1.9.0** e **dados de cobertura v1.0.2**, alinhadas com a revisão de 2026-11-11 do documento institucional de selecção de painéis.
