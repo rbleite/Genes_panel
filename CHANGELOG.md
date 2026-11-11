@@ -6,6 +6,23 @@ A aplicação, as regras clínicas (`src/clinicalRules.json`) e os dados de cobe
 
 ---
 
+## [2.0.5] — 2026-11-11
+
+Distribuída com **regras clínicas v1.10.0** e **dados de cobertura v1.0.2** (sem alterações).
+
+### Corrigido
+- **Evidência ClinPGx no painel de farmacogenómica.** A "Evidência por gene" devolvia sempre erro 502: a função `api/clinpgx.js` tentava três endereços adivinhados de uma API em beta, nenhum dos quais existia. Passa a usar a API REST documentada do ClinPGx (`https://api.clinpgx.org/v1`, Swagger em <https://api.clinpgx.org/swagger/>): procura o gene pelo símbolo HGNC e conta as anotações de guidelines por fonte (CPIC, DPWG…), as anotações clínicas por nível de evidência (1A–4) e as anotações de rótulos de medicamentos por agência (EMA, FDA…). Por exemplo, DPYD: 10 anotações de guidelines, 83 anotações clínicas e 12 de rótulos. "Abrir origem" continua a abrir a pesquisa do gene no ClinPGx.
+- Um gene que o ClinPGx não conhece mostra "Sem entrada ClinPGx encontrada", em vez de erro. Se uma das contagens falhar, as restantes são mostradas e essa fica "indisponível".
+- O ClinPGx pede no máximo 2 pedidos por segundo. A função espaça os seus pedidos 500 ms, e as respostas completas ficam em cache na CDN da Vercel durante 24 h. Uma consulta demora em geral 3–5 s, por isso o navegador espera agora até 15 s por ela (antes 8 s) e a função tem `maxDuration` de 15 s.
+
+### Segurança e privacidade
+- Ao ClinPGx continua a ser enviado apenas o símbolo do gene. Nas consultas seguintes vai também o identificador do gene, que vem da resposta do próprio ClinPGx. A função recusa, sem contactar o ClinPGx, qualquer valor que não tenha a forma de um símbolo de gene. O navegador continua a comunicar só com `/api/*` (`connect-src 'self'`).
+
+### Testes
+- Novo `api/clinpgx.test.js` (22 testes): endpoints documentados, envio apenas do símbolo, espaçamento dos pedidos, respostas completas, parciais e vazias, e falhas a montante (502, 429, 504).
+
+---
+
 ## [2.0.4] — 2026-11-11
 
 Distribuída com **regras clínicas v1.10.0** e **dados de cobertura v1.0.2**. Reúne as alterações da 2.0.3 e a regra de meningioma integrada no repositório a 2026-11-05 (PR #3), que ficou de fora da etiqueta v2.0.3.
@@ -100,6 +117,9 @@ Distribuída com **regras clínicas v1.8.1** e **dados de cobertura v1.0.1** (am
 
 Primeira versão com motor de regras clínicas: catálogo de painéis, pesquisa multigene com aliases, recomendador por tipo tumoral, contexto e objectivos, comparador de painéis e justificação NGS exportável.
 
+[2.0.5]: https://github.com/rbleite/Genes_panel/compare/v2.0.4...v2.0.5
+[2.0.4]: https://github.com/rbleite/Genes_panel/compare/v2.0.3...v2.0.4
+[2.0.3]: https://github.com/rbleite/Genes_panel/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/rbleite/Genes_panel/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/rbleite/Genes_panel/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/rbleite/Genes_panel/compare/ddd743f...v2.0.0

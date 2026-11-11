@@ -309,7 +309,7 @@ async function fetchJson(url, timeoutMs = 8000) {
     if (!res.ok) throw new Error(data?.error || `Request falhou (${res.status})`);
     return data;
   } catch (err) {
-    if (err.name === "AbortError") throw new Error("Pedido cancelado — servidor não respondeu em 8 s");
+    if (err.name === "AbortError") throw new Error(`Pedido cancelado — servidor não respondeu em ${timeoutMs / 1000} s`);
     throw err;
   } finally {
     clearTimeout(timer);
@@ -716,7 +716,8 @@ export default function GenePanelsCatalog() {
     setEvidenceLoading(true);
     try {
       if (selected.categoria === "Farmacogenómica") {
-        const clinpgx = await fetchJson(`/api/clinpgx?gene=${encodeURIComponent(gene)}`);
+        // ClinPGx needs four paced requests (max. 2/s), ~3–5 s; the server gives up at 12 s.
+        const clinpgx = await fetchJson(`/api/clinpgx?gene=${encodeURIComponent(gene)}`, 15000);
         setEvidenceData({ clinpgx });
       } else {
         const calls = [fetchJson(`/api/civic?gene=${encodeURIComponent(gene)}`)];

@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/clinpgx.js": { "maxDuration": 15 }
+  },
   "headers": [
     {
       "source": "/(.*)",
