@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "1.8.1",
-    "lastReviewed": "2026-09-21",
+    "version": "1.9.0",
+    "lastReviewed": "2026-11-11",
     "reviewedBy": "Ricardo B. Leite — Patologia Molecular, ULS Almada-Seixal",
     "guidelines": [
       "ESMO Precision Medicine Working Group (2024)",
@@ -262,7 +262,8 @@
       "caveats": [
         "MSI por IHQ ou PCR é reflexo — NGS confirma e é mais abrangente.",
         "Para avaliação de TMB ou candidatura a IO tumor-agnóstica, considerar painel alargado.",
-        "Suspeita de síndrome de Lynch: complementar com estudo germinativo."
+        "Suspeita de síndrome de Lynch: complementar com estudo germinativo.",
+        "Limitação do 188: no painel de 188 genes, APC só tem o exão 7 e ~6% do exão 16 (MCR só parcial, sem o codão 1309) e SMAD4 só o exão 9 — um resultado negativo nestes genes não é informativo. Na suspeita de polipose ou de síndrome hereditária (neoplasias síncronas, pólipos múltiplos, história familiar), usar o painel alargado de 1021 genes."
       ]
     },
     {
@@ -348,7 +349,8 @@
       ],
       "caveats": [
         "Se suspeita de BRCA hereditário, complementar com painel germinativo — resultado somático não exclui germinativo.",
-        "HER2 low por IHQ não é substituível por NGS — manter IHQ como padrão para HER2 low."
+        "HER2 low por IHQ não é substituível por NGS — manter IHQ como padrão para HER2 low.",
+        "Carcinoma lobular: no 188, CDH1 só tem o exão 6 capturado (~5,5% do CDS). Se o estado de CDH1 for necessário, usar o painel alargado de 1021 genes."
       ]
     },
     {
@@ -1721,7 +1723,51 @@
       "caveats": [
         "PAF com ≥ 100 pólipos: diagnóstico clínico presuntivo — pesquisar APC germinativo e grandes rearranjos.",
         "MAP: testar parceiro para risco de descendência (25% por filho).",
-        "Aconselhamento genético antes e após teste é mandatório."
+        "Aconselhamento genético antes e após teste é mandatório.",
+        "Se houver tecido tumoral para estudo somático, usar o painel alargado de 1021 genes (APC com CDS completo e MUTYH); o 188 não é informativo para APC."
+      ]
+    },
+    {
+      "id": "ccr-polipose-tumoral",
+      "domain": "oncologia-solida",
+      "label": "Suspeita de polipose / neoplasias colorretais síncronas — estudo do tumor",
+      "tumor": [
+        "Colorretal",
+        "Carcinoma colorretal",
+        "CCR",
+        "Cólon",
+        "Recto",
+        "Pólipos",
+        "Polipose"
+      ],
+      "context": [
+        "polipose",
+        "pólipos múltiplos",
+        "neoplasias síncronas",
+        "síncronos",
+        "PAF",
+        "FAP",
+        "MAP"
+      ],
+      "goals": [
+        "APC",
+        "MUTYH",
+        "supressores tumorais"
+      ],
+      "recommendedPanels": [
+        "dna-alargado"
+      ],
+      "combination": false,
+      "strength": "Recomendado",
+      "rationale": [
+        "No 188, APC só tem o exão 7 e ~6% do exão 16: a MCR está só parcialmente coberta (codões ~1432–1471, incluindo p.R1450*) e o codão 1309 não é avaliado — um APC negativo no 188 não é informativo.",
+        "O painel de 1021 genes avalia o APC com CDS completo (incluindo a MCR) e o MUTYH, que o 188 não inclui.",
+        "Neoplasias colorretais síncronas, pólipos múltiplos ou história familiar sugerem síndrome de polipose (PAF, MAP) e justificam o estudo completo destes supressores no tumor.",
+        "Mantém os alvos terapêuticos do perfil padrão (KRAS, NRAS, BRAF, ERBB2, MSI)."
+      ],
+      "caveats": [
+        "O resultado tumoral não substitui o teste germinativo em sangue, que deve ser pedido em consulta de genética (ver Painel Germinativo).",
+        "Uma variante de APC ou MUTYH detetada no tumor pode ser somática; só o estudo germinativo confirma a síndrome."
       ]
     },
     {

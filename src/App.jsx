@@ -388,7 +388,9 @@ function EvidencePanel({ panel, gene, loading, error, evidence, alteration, setA
         Evidência por gene
       </div>
       <p className="mt-2 text-sm leading-6 text-slate-600">
-        Clica num gene nas secções abaixo para carregar evidência. Para OncoKB, a anotação programática fica muito mais útil quando indicas também variante proteica e tipo tumoral. O gene, a alteração e o tipo tumoral são enviados às bases públicas CIViC e OncoKB — não introduzir dados identificativos de doentes.
+        {panel.categoria === "Farmacogenómica"
+          ? "Clica num gene nas secções abaixo para carregar evidência. O símbolo do gene é enviado à base pública ClinPGx — não introduzir dados identificativos de doentes."
+          : "Clica num gene nas secções abaixo para carregar evidência. Para OncoKB, a anotação programática fica muito mais útil quando indicas também variante proteica e tipo tumoral. O gene é enviado à base pública CIViC; a alteração e o tipo tumoral, se preenchidos, destinam-se só ao OncoKB (inactivo sem licença institucional) — não introduzir dados identificativos de doentes."}
       </p>
 
       {!gene ? (

@@ -43,7 +43,7 @@ export default function AboutPrivacyModal({ open, onClose }) {
             "Não recolhe, não armazena e não transmite dados de doentes; não tem base de dados.",
             "Não usa cookies nem estatísticas de utilização.",
             "O browser guarda localmente apenas o último painel seleccionado.",
-            "A consulta opcional de evidência envia às bases públicas CIViC e OncoKB apenas o símbolo do gene, a alteração e o tipo tumoral.",
+            "A consulta opcional de evidência envia apenas o símbolo do gene às bases públicas CIViC (painéis somáticos) e ClinPGx (farmacogenómica). A alteração e o tipo tumoral só se destinam ao OncoKB, que requer licença institucional e não está activo.",
             "Como qualquer servidor web, a plataforma de alojamento regista dados técnicos dos pedidos (por exemplo, endereço IP e página pedida).",
           ].map((t) => (
             <li key={t} className="flex items-start gap-2">

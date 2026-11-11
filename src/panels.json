@@ -523,12 +523,12 @@
       {
         "tumor": "Cancro colorretal",
         "strength": "primeira linha",
-        "rationale": "KRAS/NRAS/BRAF hotspots, amplificação ERBB2, MSI avaliável. Fusões raras — teste reflexo por RNA se WT para todos os drivers."
+        "rationale": "KRAS/NRAS/BRAF hotspots, amplificação ERBB2, MSI avaliável. Fusões raras — teste reflexo por RNA se WT para todos os drivers. Limitação: APC só parcialmente coberto (exão 7 e ~6% do exão 16; MCR só parcial, sem o codão 1309) — um APC negativo não é informativo. Na suspeita de polipose ou síndrome hereditária, usar o 1021."
       },
       {
         "tumor": "Cancro da mama",
         "strength": "primeira linha",
-        "rationale": "PIK3CA (CDS completo), ESR1, amplificação ERBB2, BRCA1/2 com CDS completo + CNV. Cobre alvos de primeira linha."
+        "rationale": "PIK3CA (CDS completo), ESR1, amplificação ERBB2, BRCA1/2 com CDS completo + CNV. Cobre alvos de primeira linha. Exceção: carcinoma lobular — CDH1 só tem o exão 6 (~5,5%); se o estado de CDH1 for necessário, usar o 1021."
       },
       {
         "tumor": "Adenocarcinoma gástrico / junção GEJ",
@@ -560,6 +560,7 @@
       "TMB não disponível — painel focado; estimativa de TMB não fiável neste painel",
       "Fusões detetadas apenas por breakpoints em ADN — sensibilidade inferior ao RNA para intrões grandes, breakpoints variáveis ou parceiros novos",
       "MET exon 14 skipping pode ser subdetetado; RNA aumenta a sensibilidade nestas alterações",
+      "Supressores tumorais com cobertura parcial: APC (exão 7 e ~6% do exão 16; MCR só parcial, sem o codão 1309), CDH1 (exão 6), NF2 (exão 9), ARID1A (exão 12), SMARCA4 (exão 21), RNF43 (exões 4 e 9), SMAD4 (exão 9), NF1 (exão 49) e PTCH1 (exão 19). Um resultado negativo nestes genes não é informativo — quando o seu estado é relevante ou há suspeita de síndrome hereditária, usar o 1021",
       "Resultado negativo não exclui alteração molecular acionável em amostras com baixa celularidade tumoral ou baixo tumor fraction",
       "Componente germinativo sem controlo constitucional — a origem germinativa das variantes é prevista por algoritmo (VAF + base de dados); não pode ser confirmada sem amostra de sangue periférico ou tecido normal",
       "Variantes germinativas de significado incerto (VUS) não são reportadas neste painel; um teste germinativo dedicado é necessário para rastreio completo de predisposição hereditária",
@@ -5118,6 +5119,11 @@
         "tumor": "Qualquer tumor sólido avançado candidato a IO tumor-agnóstica",
         "strength": "indicado",
         "rationale": "TMB elevado como critério de elegibilidade a imunoterapia independentemente do tipo tumoral."
+      },
+      {
+        "tumor": "Suspeita de polipose / neoplasias colorretais síncronas",
+        "strength": "indicado",
+        "rationale": "APC com CDS completo (incluindo a região MCR) e MUTYH, que o 188 não avalia. O resultado tumoral não substitui o teste germinativo em sangue, que deve ser pedido em consulta de genética."
       }
     ],
     "limitations": [

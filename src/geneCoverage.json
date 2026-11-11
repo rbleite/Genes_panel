@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "version": "1.0.1",
-    "lastReviewed": "2026-09-21",
+    "version": "1.0.2",
+    "lastReviewed": "2026-11-11",
     "reviewedBy": "Ricardo B. Leite — Patologia Molecular, ULS Almada-Seixal",
     "fonte": "Especificação de cobertura do fornecedor — painel de DNA tumores sólidos (estado pós-upgrade de sondas).",
     "disclaimer": "A cobertura descrita refere-se ao desenho do painel. A sensibilidade efectiva depende ainda da qualidade e celularidade da amostra. Um resultado negativo numa região não coberta NÃO exclui a presença de alteração.",
@@ -44,7 +44,8 @@
     "APC": {
       "nivel": "exoes-dirigidos",
       "regioes": "EX 16,EX 7",
-      "transcrito": "NM_000038.5"
+      "transcrito": "NM_000038.5",
+      "nota": "Exão 16 só parcial (~6% da porção codificante): a MCR está só parcialmente coberta (codões ~1432–1471, incluindo p.R1450*) e o codão 1309 não é avaliado. Na suspeita de polipose, usar o painel alargado de 1021 genes."
     },
     "AR": {
       "nivel": "cds-completo",
@@ -163,7 +164,8 @@
     "CDH1": {
       "nivel": "exoes-dirigidos",
       "regioes": "EX 6",
-      "transcrito": "NM_004360.3"
+      "transcrito": "NM_004360.3",
+      "nota": "Só o exão 6 (~5,5% do CDS). No carcinoma lobular, se o estado de CDH1 for necessário, usar o painel alargado de 1021 genes."
     },
     "CDK12": {
       "nivel": "exoes-dirigidos",

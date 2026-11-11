@@ -6,6 +6,27 @@ A aplicação, as regras clínicas (`src/clinicalRules.json`) e os dados de cobe
 
 ---
 
+## [2.0.3] — 2026-11-11
+
+Distribuída com **regras clínicas v1.9.0** e **dados de cobertura v1.0.2**, alinhadas com a revisão de 2026-11-11 do documento institucional de selecção de painéis.
+
+### Regras clínicas (v1.9.0)
+- Nova regra **Suspeita de polipose / neoplasias colorretais síncronas — estudo do tumor** (domínio tumores sólidos): recomenda o painel de 1021 genes (APC com CDS completo, incluindo a MCR, e MUTYH). Indica que o resultado tumoral não substitui o teste germinativo em sangue.
+- Carcinoma colorretal: nova ressalva sobre a cobertura parcial de APC no 188 (exão 7 e ~6% do exão 16; MCR só parcial, sem o codão 1309) e de SMAD4 (exão 9). Um negativo nestes genes não é informativo.
+- Carcinoma da mama: no carcinoma lobular, se o estado de CDH1 for necessário, usar o 1021 (no 188 só o exão 6 está capturado).
+- CCR hereditário e polipose (germinativo): se houver tecido tumoral, o estudo somático deve usar o 1021.
+- Recomendador: novo contexto **polipose / síncronos**. Sem domínio seleccionado, a polipose e a suspeita de Lynch continuam a levar às regras germinativas.
+
+### Cobertura e catálogo
+- Painel de 188 genes: notas de cobertura em APC (exão 16 parcial, codão 1309 não avaliado) e CDH1. Nova limitação que lista os supressores com cobertura parcial: APC, CDH1, NF2, ARID1A, SMARCA4, RNF43, SMAD4, NF1 e PTCH1.
+- Painel de 1021 genes: nova indicação para suspeita de polipose / neoplasias colorretais síncronas.
+
+### Segurança e privacidade
+- A nota **Acerca e privacidade** e a introdução da consulta de evidência passam a indicar o ClinPGx (painel de farmacogenómica) e o que é enviado a cada base: só o símbolo do gene ao CIViC e ao ClinPGx. A alteração e o tipo tumoral só se destinam ao OncoKB, inactivo sem licença.
+- A página deixa de poder ser incorporada noutros sites (`frame-ancestors 'none'`). O ePM mostra o endereço como texto e não o incorpora.
+
+---
+
 ## [2.0.2] — 2026-10-16
 
 ### Alterado

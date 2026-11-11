@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import clinicalRulesData from "./clinicalRules.json";
 import panels from "./panels.json";
 import { resolveGeneAlias } from "./geneAliases.js";
+import { recommendByRules } from "./ruleEngine.js";
 
 const rules = clinicalRulesData.rules;
 const panelIds = new Set(panels.map((p) => p.id));
@@ -169,5 +170,48 @@ describe("panels — haematology split", () => {
   it("MECOM rearrangements are covered by both components", () => {
     expect(dna.secoes.dnaFusions).toContain("MECOM");
     expect(rna.secoes.rnaFusionBlood).toContain("MECOM");
+  });
+});
+
+describe("clinicalRules — 188 partial coverage of tumour suppressors (institutional document, 2026-11)", () => {
+  // panels.json lacks the recommender's derived fields (icon etc.), but the
+  // engine only needs ids to resolve recommendedPanels.
+  const solid = (tumor, extra = {}) =>
+    recommendByRules({ tumor, domain: "oncologia-solida", context: [], goals: [], ...extra }, rules, panels);
+
+  it("plain colorectal still routes to the 188", () => {
+    expect(solid("Colorretal").rule.id).toBe("colorretal");
+  });
+
+  it("colorectal tumour with polyposis / synchronous lesions routes to the 1021", () => {
+    const res = solid("Colorretal", { context: ["polipose / síncronos"] });
+    expect(res.rule.id).toBe("ccr-polipose-tumoral");
+    expect(res.rule.recommendedPanels).toEqual(["dna-alargado"]);
+  });
+
+  it("without a domain, polyposis and Lynch suspicion still route to the germline rules", () => {
+    const any = (tumor, context) => recommendByRules({ tumor, context, goals: [] }, rules, panels).rule.id;
+    expect(any("Polipose", [])).toBe("ccr-hereditario-polipose");
+    expect(any("Colorretal", ["hereditário"])).toBe("lynch");
+    expect(any("Colorretal", ["polipose / síncronos"])).toBe("ccr-hereditario-polipose");
+  });
+
+  it("the tumour polyposis rule keeps the germline blood test", () => {
+    expect(byId("ccr-polipose-tumoral").caveats.join(" ")).toMatch(/germinativo em sangue/);
+  });
+
+  it("the colorectal rule warns that a negative APC on the 188 is not informative", () => {
+    const text = byId("colorretal").caveats.join(" ");
+    expect(text).toMatch(/APC/);
+    expect(text).toMatch(/codão 1309/);
+    expect(text).toMatch(/não é informativo/);
+  });
+
+  it("the breast rule sends lobular carcinoma needing CDH1 to the 1021", () => {
+    expect(byId("mama-somatico").caveats.join(" ")).toMatch(/lobular.*CDH1.*1021/s);
+  });
+
+  it("the germline polyposis rule points tumour tissue to the 1021", () => {
+    expect(byId("ccr-hereditario-polipose").caveats.join(" ")).toMatch(/1021/);
   });
 });
